@@ -2,7 +2,10 @@
 
 import { fetchTeamMembers } from "@/lib/api/teams";
 import { teamMembers as staticTeamMembers } from "@/data/team";
+import { AppLocale } from "@/i18n/routing";
+import { useAutoTranslate } from "@/lib/use-auto-translate";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 const resolveGroupRole = (name: string, role?: string): string => {
@@ -124,10 +127,14 @@ function getMemberPhotoUrl(member: ExtendedTeamMember): string {
 function TeamCard({
   member,
   index,
+  isHindi,
+  tx,
   onSelect,
 }: {
   member: ExtendedTeamMember;
   index: number;
+  isHindi: boolean;
+  tx: (text: string) => string;
   onSelect: (member: ExtendedTeamMember) => void;
 }) {
   const [hasError, setHasError] = useState(false);
@@ -146,6 +153,8 @@ function TeamCard({
     text: "text-sky-700",
     border: "border-sky-500/20",
   };
+  const displayName = tx(member.name);
+  const displayRole = tx(cardRole);
 
   return (
     <motion.article
@@ -166,7 +175,7 @@ function TeamCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
-          alt={member.name}
+          alt={displayName}
           className="h-full w-full object-contain object-center p-3 transition-transform duration-500 group-hover:scale-105"
           onError={() => setHasError(true)}
         />
@@ -179,14 +188,14 @@ function TeamCard({
             <span
               className={`inline-block rounded-full border px-3 py-1 text-xs font-medium ${style.bg} ${style.text} ${style.border}`}
             >
-              {cardRole}
+              {displayRole}
             </span>
             <span className="text-[11px] font-semibold text-[var(--primary)] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              View Profile &rarr;
+              {isHindi ? "प्रोफ़ाइल देखें" : "View Profile"} &rarr;
             </span>
           </div>
           <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors duration-200">
-            {member.name}
+            {displayName}
           </h3>
         </div>
       </div>
@@ -194,11 +203,47 @@ function TeamCard({
   );
 }
 
+function getDefaultBio(cardRole: string, isHindi: boolean): string {
+  if (isHindi) {
+    if (cardRole.includes("Medical")) {
+      return "अमान अंसारी वेलफेयर फाउंडेशन के अंतर्गत विशेष चिकित्सा सहायता, स्वास्थ्य परामर्श और आपातकालीन रोगी सहयोग प्रदान करने वाले समर्पित स्वास्थ्य विशेषज्ञ।";
+    }
+    if (cardRole.includes("President") || cardRole.includes("Vice")) {
+      return "छत्तीसगढ़ में जनकल्याण, शिक्षा उत्थान, स्वास्थ्य परियोजनाओं और सामुदायिक विकास का नेतृत्व करने वाले वरिष्ठ संगठन प्रमुख।";
+    }
+    if (cardRole.includes("Legal")) {
+      return "जनकल्याण, मानवाधिकार, संस्थागत अनुपालन और कानूनी सहायता पर रणनीतिक मार्गदर्शन देने वाले विधिक सलाहकार।";
+    }
+    if (cardRole.includes("Media")) {
+      return "जनसंपर्क, कार्यक्रम कवरेज और सामाजिक जागरूकता अभियानों का संचालन करने वाले मीडिया एवं संचार समन्वयक।";
+    }
+    return "स्वास्थ्य, शिक्षा और जनकल्याण कार्यक्रमों में निरंतर योगदान देने वाले सक्रिय टीम सदस्य।";
+  }
+
+  if (cardRole.includes("Medical")) {
+    return "Dedicated healthcare professional providing specialized medical support, health consultations, and emergency patient assistance under Amaan Ansari Welfare Foundation.";
+  }
+  if (cardRole.includes("President") || cardRole.includes("Vice")) {
+    return "Senior organizational leader driving social welfare initiatives, educational upliftment, healthcare projects, and community development across Chhattisgarh.";
+  }
+  if (cardRole.includes("Legal")) {
+    return "Legal advisor providing strategic counsel on public welfare, human rights, institutional compliance, and legal assistance.";
+  }
+  if (cardRole.includes("Media")) {
+    return "Media and communications coordinator overseeing public relations, event coverage, and social awareness campaigns.";
+  }
+  return "Active team member contributing continuously to healthcare, education, and social welfare programs.";
+}
+
 function MemberDetailModal({
   member,
+  isHindi,
+  tx,
   onClose,
 }: {
   member: ExtendedTeamMember | null;
+  isHindi: boolean;
+  tx: (text: string) => string;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -228,23 +273,11 @@ function MemberDetailModal({
   const locationParts = [member.district, member.state, member.country || "India"].filter(Boolean);
   const locationStr = locationParts.length > 0 ? locationParts.join(", ") : "Bilaspur, Chhattisgarh, India";
 
-  const getDefaultBio = () => {
-    if (cardRole.includes("Medical")) {
-      return "Dedicated healthcare professional providing specialized medical support, health consultations, and emergency patient assistance under Amaan Ansari Welfare Foundation.";
-    }
-    if (cardRole.includes("President") || cardRole.includes("Vice")) {
-      return "Senior organizational leader driving social welfare initiatives, educational upliftment, healthcare projects, and community development across Chhattisgarh.";
-    }
-    if (cardRole.includes("Legal")) {
-      return "Legal advisor providing strategic counsel on public welfare, human rights, institutional compliance, and legal assistance.";
-    }
-    if (cardRole.includes("Media")) {
-      return "Media and communications coordinator overseeing public relations, event coverage, and social awareness campaigns.";
-    }
-    return "Active team member contributing continuously to healthcare, education, and social welfare programs.";
-  };
-
-  const bioText = member.bio && member.bio.trim() ? member.bio.trim() : getDefaultBio();
+  const bioText =
+    member.bio && member.bio.trim() ? tx(member.bio.trim()) : getDefaultBio(cardRole, isHindi);
+  const displayName = tx(member.name);
+  const displayRole = tx(cardRole);
+  const displayLocation = tx(locationStr);
 
   return (
     <AnimatePresence>
@@ -273,14 +306,14 @@ function MemberDetailModal({
 
             <div className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md border border-white/20">
               <span className="h-1.5 w-1.5 rounded-full bg-teal-300 animate-pulse" />
-              <span>Amaan Ansari Welfare Foundation</span>
+              <span>{isHindi ? "अमान अंसारी वेलफेयर फाउंडेशन" : "Amaan Ansari Welfare Foundation"}</span>
             </div>
 
             <button
               onClick={onClose}
               type="button"
               className="relative z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md border border-white/25 hover:bg-white/35 transition shadow-sm"
-              aria-label="Close modal"
+              aria-label={isHindi ? "मोडल बंद करें" : "Close modal"}
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
@@ -296,7 +329,7 @@ function MemberDetailModal({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photoUrl}
-                  alt={member.name}
+                  alt={displayName}
                   className="h-full w-full object-contain object-center p-1.5"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "/images/logo/logo.png";
@@ -308,13 +341,13 @@ function MemberDetailModal({
                 className={`mb-1 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold shadow-xs ${style.bg} ${style.text} ${style.border}`}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                {cardRole}
+                {displayRole}
               </span>
             </div>
 
             {/* Member Name */}
             <h3 className="font-serif text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-              {member.name}
+              {displayName}
             </h3>
 
             {/* Location Tag */}
@@ -323,7 +356,7 @@ function MemberDetailModal({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>{locationStr}</span>
+              <span>{displayLocation}</span>
             </div>
 
             {/* Divider */}
@@ -334,7 +367,7 @@ function MemberDetailModal({
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-4 w-1 rounded-full bg-[var(--primary)]" />
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Speciality & Profile Overview
+                  {isHindi ? "विशेषज्ञता एवं परिचय" : "Speciality & Profile Overview"}
                 </h4>
               </div>
               <div className="text-sm leading-relaxed text-[var(--foreground)] whitespace-pre-line bg-[#f8fcff] dark:bg-[var(--mint)]/60 p-4 sm:p-5 rounded-2xl border border-[var(--line)] shadow-inner">
@@ -345,14 +378,16 @@ function MemberDetailModal({
             {/* Footer Action */}
             <div className="mt-6 flex items-center justify-between pt-4 border-t border-[var(--line)]/50">
               <span className="text-[11px] font-medium text-[var(--muted)]">
-                Dedicated to Health, Education & Social Welfare
+                {isHindi
+                  ? "स्वास्थ्य, शिक्षा एवं जनकल्याण के लिए समर्पित"
+                  : "Dedicated to Health, Education & Social Welfare"}
               </span>
               <button
                 type="button"
                 onClick={onClose}
                 className="rounded-full bg-[var(--primary)] px-5 py-2 text-xs font-semibold text-white shadow-md hover:opacity-90 transition"
               >
-                Close
+                {isHindi ? "बंद करें" : "Close"}
               </button>
             </div>
           </div>
@@ -362,7 +397,9 @@ function MemberDetailModal({
   );
 }
 
-export function TeamGrid() {
+export function TeamGrid({ locale: propLocale }: { locale?: AppLocale } = {}) {
+  const activeLocale = useLocale();
+  const isHindi = (propLocale ?? activeLocale) === "hi";
   const [membersList, setMembersList] = useState<ExtendedTeamMember[]>(staticTeamMembers);
   const [selectedMember, setSelectedMember] = useState<ExtendedTeamMember | null>(null);
 
@@ -430,6 +467,20 @@ export function TeamGrid() {
     };
   }, [membersList]);
 
+  const translatableTexts = useMemo(() => {
+    const texts: string[] = [...allRolesList];
+    for (const member of membersList) {
+      if (member.name) texts.push(member.name);
+      if (member.role) texts.push(member.role);
+      if (member.bio && member.bio.trim()) texts.push(member.bio.trim());
+      const locationParts = [member.district, member.state, member.country || "India"].filter(Boolean);
+      if (locationParts.length > 0) texts.push(locationParts.join(", "));
+    }
+    return texts;
+  }, [allRolesList, membersList]);
+
+  const tx = useAutoTranslate(translatableTexts, isHindi);
+
   return (
     <div className="space-y-12">
       {allRolesList.map((role) => {
@@ -442,10 +493,12 @@ export function TeamGrid() {
               <div className="h-8 w-1.5 rounded-full bg-[var(--primary)]" />
               <div>
                 <h2 className="text-xl font-bold tracking-tight text-[var(--foreground)] md:text-2xl">
-                  {role}
+                  {tx(role)}
                 </h2>
                 <p className="text-xs text-[var(--muted)] md:text-sm">
-                  {members.length} {members.length === 1 ? "member" : "members"} dedicated to this domain
+                  {isHindi
+                    ? `${members.length} सदस्य इस क्षेत्र में समर्पित`
+                    : `${members.length} ${members.length === 1 ? "member" : "members"} dedicated to this domain`}
                 </p>
               </div>
               <div className="flex-1 border-t border-[var(--line)]/50" />
@@ -460,6 +513,8 @@ export function TeamGrid() {
                   key={member.name}
                   member={member}
                   index={idx}
+                  isHindi={isHindi}
+                  tx={tx}
                   onSelect={setSelectedMember}
                 />
               ))}
@@ -472,6 +527,8 @@ export function TeamGrid() {
       {selectedMember && (
         <MemberDetailModal
           member={selectedMember}
+          isHindi={isHindi}
+          tx={tx}
           onClose={() => setSelectedMember(null)}
         />
       )}

@@ -29,9 +29,11 @@ export default async function TeamPage({
           ? "हमारी 39-सदस्यीय टीम सेवा, संवेदनशीलता और जवाबदेही के साथ समुदाय के साथ खड़ी है।"
           : "Our 39-member team brings compassion, discipline and accountability to every community initiative."}
       </p>
-      <p className="mt-2 text-sm text-[var(--muted)]">{teamMembers.length} members</p>
+      <p className="mt-2 text-sm text-[var(--muted)]">
+        {locale === "hi" ? `${teamMembers.length} सदस्य` : `${teamMembers.length} members`}
+      </p>
       <section className="mt-8 md:mt-10">
-        <TeamGrid />
+        <TeamGrid locale={locale} />
       </section>
     </div>
   );

@@ -6,6 +6,8 @@ import { HomeView } from "@/components/home/home-view";
 import { fetchInitiativesPrograms } from "@/lib/api/initiatives-programs";
 import { getFounderPresidentImage, DEFAULT_FOUNDER_IMAGE } from "@/lib/api/teams";
 import { staticInitiatives } from "@/data/initiatives";
+import { translateBatchToHindi } from "@/lib/translate";
+import { resolveTranslatedText } from "@/lib/translate-shared";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -129,6 +131,19 @@ export default async function HomePage({
       title: item.title,
       description: item.description,
       image: item.photoUrl,
+    }));
+  }
+
+  if (locale === "hi" && impactSections.length > 0) {
+    const textsToTranslate = impactSections.flatMap((s) => [s.title, s.description]);
+    const translations = await translateBatchToHindi(textsToTranslate, {
+      concurrency: 5,
+      budgetMs: 3000,
+    });
+    impactSections = impactSections.map((s) => ({
+      ...s,
+      title: resolveTranslatedText(translations, s.title),
+      description: resolveTranslatedText(translations, s.description),
     }));
   }
 

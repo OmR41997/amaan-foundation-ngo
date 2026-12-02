@@ -3,7 +3,8 @@
 import { fetchGalleryItems } from "@/lib/api/gallery";
 import { AppLocale } from "@/i18n/routing";
 import type { PaginationMeta } from "@/lib/api/types";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useAutoTranslate } from "@/lib/use-auto-translate";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pagination } from "@/components/admin/ui/pagination";
 
 export interface GalleryImage {
@@ -203,6 +204,19 @@ export function GalleryLightbox({
     };
   }, [loadPageData]);
 
+  const isHindi = locale === "hi";
+  const translatableTexts = useMemo(() => {
+    const list: string[] = [];
+    for (const cat of categories) {
+      if (cat.title) list.push(cat.title);
+    }
+    for (const img of images) {
+      if (img.eventName) list.push(img.eventName);
+    }
+    return list;
+  }, [categories, images]);
+  const tx = useAutoTranslate(translatableTexts, isHindi);
+
   return (
     <div ref={containerRef} className={className}>
       {/* Category Controls & Screen Info */}
@@ -240,7 +254,7 @@ export function GalleryLightbox({
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
-                  {cat.title}
+                  {tx(cat.title)}
                 </option>
               ))}
             </select>
@@ -270,7 +284,7 @@ export function GalleryLightbox({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={getOptimizedImageUrl(image.src, 750)}
-                  alt={image.eventName}
+                  alt={tx(image.eventName)}
                   className="h-auto max-h-[28rem] w-full object-contain transition duration-500 group-hover:scale-[1.02]"
                   loading="lazy"
                   onError={(event) => {
@@ -280,7 +294,7 @@ export function GalleryLightbox({
                 />
               </div>
               <div className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/80 via-black/50 to-transparent px-4 pb-4 pt-10 text-left transition-transform duration-300 group-hover:translate-y-0">
-                <p className="line-clamp-2 text-sm font-semibold text-white">{image.eventName}</p>
+                <p className="line-clamp-2 text-sm font-semibold text-white">{tx(image.eventName)}</p>
               </div>
             </button>
           ))}
@@ -333,7 +347,7 @@ export function GalleryLightbox({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={getOptimizedImageUrl(images[active].src, 1600)}
-              alt={images[active].eventName}
+              alt={tx(images[active].eventName)}
               className="max-h-[85vh] w-auto max-w-full object-contain"
             />
           </div>

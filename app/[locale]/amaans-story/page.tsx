@@ -4,6 +4,8 @@ import { Reveal } from "@/components/motion/transitions";
 import { Icon } from "@/components/ui/icons";
 import { AppLocale } from "@/i18n/routing";
 import { fetchGalleryItems } from "@/lib/api/gallery";
+import { translateBatchToHindi } from "@/lib/translate";
+import { resolveTranslatedText } from "@/lib/translate-shared";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -82,7 +84,16 @@ export default async function AmaansStoryPage({
 }) {
   const { locale } = await params;
   const c = amaansStoryContent[locale];
-  const { images: nostalgiaImages, alts: nostalgiaAlts } = await getNostalgiaImages(c.imageAltAmaan);
+  const rawNostalgia = await getNostalgiaImages(c.imageAltAmaan);
+  let nostalgiaAlts = rawNostalgia.alts;
+  if (locale === "hi" && nostalgiaAlts.length > 0) {
+    const translations = await translateBatchToHindi(nostalgiaAlts, {
+      concurrency: 5,
+      budgetMs: 2500,
+    });
+    nostalgiaAlts = nostalgiaAlts.map((alt) => resolveTranslatedText(translations, alt));
+  }
+  const nostalgiaImages = rawNostalgia.images;
 
   return (
     <article className="section-shell pt-10 sm:pt-12 md:pt-16 pb-16 md:pb-24">
