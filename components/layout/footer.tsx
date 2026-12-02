@@ -324,9 +324,16 @@ export function Footer({ locale }: { locale: AppLocale }) {
               <span className="flex items-center justify-center rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300 transition-transform duration-200 group-hover:scale-105">
                 &lt;/&gt;
               </span>
-              <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-200">
+              <a
+                href="https://www.ezsofttech.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="EZ Soft Tech | Best Software Company in Bilaspur, Chhattisgarh"
+                aria-label="EZ Soft Tech | Best Software Company in Bilaspur, Chhattisgarh"
+                className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-200 no-underline transition-all cursor-pointer"
+              >
                 EZ Softech
-              </span>
+              </a>
             </div>
           </div>
         </div>
