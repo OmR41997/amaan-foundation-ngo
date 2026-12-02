@@ -67,7 +67,7 @@ export const content: Record<AppLocale, {
     footerTagline: "Building dignity through healthcare, education and compassion-led action.",
     address: "House No. 1350, Tegi Manzil, Devi Nagar, Maharana Pratap Chowk, Bilaspur (C.G.)",
     phone: "+91 9993090959",
-    email: "connect@amaanansariwelfare.org",
+    email: "alimansari.sa@gmail.com",
     social: ["Instagram", "Facebook", "YouTube"],
     home: {
       heroTitle: "Every life deserves care, respect and a fair chance.",
