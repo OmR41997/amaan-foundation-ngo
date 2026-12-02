@@ -1,6 +1,5 @@
 import { AMAAN_GALLERY, NEWS_GALLERY, amaansStoryContent } from "@/content/amaans-story";
 import { ImageGridLightbox } from "@/components/ui/image-grid-lightbox";
-import { GalleryLightbox } from "@/components/gallery/gallery-lightbox";
 import { Reveal } from "@/components/motion/transitions";
 import { Icon } from "@/components/ui/icons";
 import { AppLocale } from "@/i18n/routing";
@@ -237,69 +236,6 @@ export default async function AmaansStoryPage({
               prevLabel={locale === "hi" ? "पिछला" : "Previous"}
               nextLabel={locale === "hi" ? "अगला" : "Next"}
             />
-          </section>
-        </Reveal>
-
-        {/* Project Gullak Section */}
-        <Reveal delay={0.075}>
-          <section
-            aria-labelledby="story-gullak"
-            className="space-y-6 rounded-3xl border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8 md:p-10 shadow-xs"
-          >
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-                <Icon name="gullak" className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-400">
-                  {locale === "hi" ? "विशेष पहल" : "Special Initiative"}
-                </p>
-                <SectionHeading id="story-gullak">{c.projectGullakTitle}</SectionHeading>
-              </div>
-            </div>
-
-            <div className="space-y-3.5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              {c.gullakIntro.map((p, idx) => (
-                <p key={idx}>{p}</p>
-              ))}
-            </div>
-
-            {/* How it works */}
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-5 sm:p-6 space-y-3">
-              <h3 className="text-base font-bold text-[var(--foreground)] sm:text-lg">
-                {c.gullakWorkingTitle}
-              </h3>
-              <ul className="space-y-2">
-                {c.gullakWorkingItems.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
-                    <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-[10px] font-bold text-amber-600 dark:text-amber-400">
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Gullak Gallery */}
-            <div className="space-y-3 pt-2">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
-                {locale === "hi" ? "गुल्लक वितरण एवं गतिविधियाँ" : "Gullak Distribution & Outreach"}
-              </h3>
-              <GalleryLightbox
-                locale={locale}
-                initialCategory="gullak"
-                hideFilters={true}
-                limit={6}
-                columnsClassName="columns-1 gap-4 sm:columns-2 lg:columns-3"
-                disableScroll={true}
-              />
-            </div>
-
-            {/* Goal quote */}
-            <blockquote className="rounded-2xl border-l-4 border-amber-500 bg-amber-50/60 dark:bg-amber-950/20 p-4 text-sm font-medium italic text-[var(--foreground)]">
-              {c.orgGoalQuote}
-            </blockquote>
           </section>
         </Reveal>
 
