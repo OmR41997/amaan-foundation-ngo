@@ -115,7 +115,7 @@ export const amaansStoryContent: Record<
     newsBannerSubtitle: "Clippings from coverage of his journey and loss.",
     officeHeading: "Office address",
     officeAddress:
-      "House No. 1350/7, Tegi Manzil, Devi Nagar, Maharana Pratap Chowk, Bilaspur (C.G.)",
+      "House No. 1350, Tegi Manzil, Devi Nagar, Maharana Pratap Chowk, Bilaspur (C.G.)",
     imageAltAmaan: "Photograph remembering Amaan Ansari",
     imageAltNews: "Newspaper clipping",
   },
@@ -194,7 +194,7 @@ export const amaansStoryContent: Record<
     newsBannerSubtitle: "परिवार और संस्था से जुड़ी प्रेस रिपोर्टें।",
     officeHeading: "कार्यालय पता",
     officeAddress:
-      "मकान नं. 1350/7, तीसरी मंज़िल, देवीनगर, वार्ड क्रमांक 21, महाराणा प्रताप चौक, बिलासपुर (छत्तीसगढ़) 495001",
+      "मकान नं. 1350, तीसरी मंज़िल, देवीनगर, वार्ड क्रमांक 21, महाराणा प्रताप चौक, बिलासपुर (छत्तीसगढ़) 495001",
     imageAltAmaan: "अमान अंसारी से जुड़ा चित्र",
     imageAltNews: "अखबार की खबर",
   },

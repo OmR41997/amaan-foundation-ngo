@@ -210,7 +210,7 @@ export function Footer({ locale }: { locale: AppLocale }) {
             {/* Social Media Links */}
             <div className="flex items-center gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1Kbrkh8Bu9"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -221,7 +221,7 @@ export function Footer({ locale }: { locale: AppLocale }) {
                 </svg>
               </a>
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@AmaanAnsariWelfareFoundation"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"

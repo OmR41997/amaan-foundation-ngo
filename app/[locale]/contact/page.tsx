@@ -43,51 +43,51 @@ export default async function ContactPage({
   const labels =
     locale === "hi"
       ? {
-          headingTag: "हमसे जुड़ें",
-          officeTitle: "कार्यालय एवं सहायता विवरण",
-          officeNote: "सदस्यता, सहयोग और सामुदायिक पहलों के लिए हमसे सीधे संपर्क करें।",
-          supportTitle: "सहायता समय",
-          supportHours: "प्रतिदिन 24/7 सहायता उपलब्ध",
-          moreInfoTitle: "महत्वपूर्ण दिशानिर्देश",
-          contactNumbersTitle: "संपर्क निर्देशिका",
-          viewMap: "गूगल मैप्स पर देखें",
-          verifiedNgo: "पंजीकृत जनकल्याण संस्था",
-          moreInfo: [
-            "सदस्यता सत्यापन 24-48 घंटे में पूरा किया जाता है।",
-            "सभी सहायता व सहयोग अनुरोध पारदर्शी ढंग से दर्ज होते हैं।",
-            "आवश्यकता व प्राथमिकता के अनुसार फील्ड टीम विज़िट करती है।",
-          ],
-          credentialsTitle: "संस्था मान्यता एवं विवरण",
-          regNoLabel: "पंजीयन क्र.",
-          regNoValue: "122202639627",
-          societyAct: "छत्तीसगढ़ सोसायटी पंजीकरण अधिनियम के तहत विधिवत पंजीकृत गैर-लाभकारी संस्था।",
-          pillars: ["चिकित्सा सहायता", "राशन राहत", "बाल शिक्षा", "सामुदायिक सेवा"],
-        }
+        headingTag: "हमसे जुड़ें",
+        officeTitle: "कार्यालय एवं सहायता विवरण",
+        officeNote: "सदस्यता, सहयोग और सामुदायिक पहलों के लिए हमसे सीधे संपर्क करें।",
+        supportTitle: "सहायता समय",
+        supportHours: "प्रतिदिन 24/7 सहायता उपलब्ध",
+        moreInfoTitle: "महत्वपूर्ण दिशानिर्देश",
+        contactNumbersTitle: "संपर्क निर्देशिका",
+        viewMap: "गूगल मैप्स पर देखें",
+        verifiedNgo: "पंजीकृत जनकल्याण संस्था",
+        moreInfo: [
+          "सदस्यता सत्यापन 24-48 घंटे में पूरा किया जाता है।",
+          "सभी सहायता व सहयोग अनुरोध पारदर्शी ढंग से दर्ज होते हैं।",
+          "आवश्यकता व प्राथमिकता के अनुसार फील्ड टीम विज़िट करती है।",
+        ],
+        credentialsTitle: "संस्था मान्यता एवं विवरण",
+        regNoLabel: "पंजीयन क्र.",
+        regNoValue: "122202639627",
+        societyAct: "छत्तीसगढ़ सोसायटी पंजीकरण अधिनियम के तहत विधिवत पंजीकृत गैर-लाभकारी संस्था।",
+        pillars: ["चिकित्सा सहायता", "राशन राहत", "बाल शिक्षा", "सामुदायिक सेवा"],
+      }
       : {
-          headingTag: "Get In Touch",
-          officeTitle: "Office & Support Details",
-          officeNote: "Connect with us for membership, collaboration and community initiatives.",
-          supportTitle: "Support Hours",
-          supportHours: "Everyday, 24/7 Support Available",
-          contactNumbersTitle: "Contact Directory",
-          viewMap: "View on Google Maps",
-          verifiedNgo: "Registered Welfare Foundation",
-          moreInfoTitle: "Important Guidelines",
-          moreInfo: [
-            "Membership requests are verified within 24-48 hours.",
-            "All support requests are logged for transparent follow-up.",
-            "Field visits are scheduled based on urgency and need.",
-          ],
-          credentialsTitle: "Foundation Credentials",
-          regNoLabel: "Reg. No.",
-          regNoValue: "122202639627",
-          societyAct: "Registered non-profit welfare foundation under CG Societies Registration Act.",
-          pillars: ["Healthcare Aid", "Ration Relief", "Child Education", "Community Care"],
-        };
+        headingTag: "Get In Touch",
+        officeTitle: "Office & Support Details",
+        officeNote: "Connect with us for membership, collaboration and community initiatives.",
+        supportTitle: "Support Hours",
+        supportHours: "Everyday, 24/7 Support Available",
+        contactNumbersTitle: "Contact Directory",
+        viewMap: "View on Google Maps",
+        verifiedNgo: "Registered Welfare Foundation",
+        moreInfoTitle: "Important Guidelines",
+        moreInfo: [
+          "Membership requests are verified within 24-48 hours.",
+          "All support requests are logged for transparent follow-up.",
+          "Field visits are scheduled based on urgency and need.",
+        ],
+        credentialsTitle: "Foundation Credentials",
+        regNoLabel: "Reg. No.",
+        regNoValue: "122202639627",
+        societyAct: "Registered non-profit welfare foundation under CG Societies Registration Act.",
+        pillars: ["Healthcare Aid", "Ration Relief", "Child Education", "Community Care"],
+      };
 
   // Google Maps query pointing directly to the Foundation and its exact address
   const mapSearchQuery = encodeURIComponent(
-    "Aman Ansari Foundation, House No. 1350/7, Tegi Manzil, Devi Nagar, Maharana Pratap Chowk, Bilaspur, Chhattisgarh"
+    "Aman Ansari Foundation, House No. 1350, Tegi Manzil, Devi Nagar, Maharana Pratap Chowk, Bilaspur, Chhattisgarh"
   );
   const mapUrl = `https://www.google.com/maps?q=${mapSearchQuery}`;
   const mapEmbedUrl = `https://www.google.com/maps?q=${mapSearchQuery}&output=embed`;
