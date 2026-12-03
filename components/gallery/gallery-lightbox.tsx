@@ -6,6 +6,7 @@ import type { PaginationMeta } from "@/lib/api/types";
 import { useAutoTranslate } from "@/lib/use-auto-translate";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pagination } from "@/components/admin/ui/pagination";
+import { LightboxModal } from "@/components/ui/lightbox-modal";
 
 export interface GalleryImage {
   src: string;
@@ -215,6 +216,8 @@ export function GalleryLightbox({
   }, [loadPageData]);
 
   const isHindi = locale === "hi";
+  const activeImage = active !== null ? images[active] ?? null : null;
+
   const translatableTexts = useMemo(() => {
     const list: string[] = [];
     for (const cat of categories) {
@@ -222,6 +225,7 @@ export function GalleryLightbox({
     }
     for (const img of images) {
       if (img.eventName) list.push(img.eventName);
+      if (img.eventType) list.push(img.eventType);
     }
     return list;
   }, [categories, images]);
@@ -336,35 +340,23 @@ export function GalleryLightbox({
         </div>
       ) : null}
 
-      {/* Lightbox Modal */}
-      {active !== null && images[active] ? (
-        <div
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f2235]/80 p-5 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[90vh] max-w-5xl items-center justify-center overflow-hidden rounded-2xl bg-white dark:bg-[var(--card)] border border-[var(--line)] p-3 shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setActive(null)}
-              className="absolute top-3 right-3 z-10 rounded-full bg-black/60 p-2 text-white hover:bg-black transition"
-              aria-label={isHindi ? "बंद करें" : "Close lightbox"}
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={getOptimizedImageUrl(images[active].src, 1600)}
-              alt={tx(images[active].eventName)}
-              className="max-h-[85vh] w-auto max-w-full object-contain"
-            />
-          </div>
-        </div>
-      ) : null}
+      {/* Centralized Lightbox Viewer */}
+      <LightboxModal
+        isOpen={Boolean(activeImage)}
+        onClose={() => setActive(null)}
+        imageSrc={activeImage ? getOptimizedImageUrl(activeImage.src, 1600) : ""}
+        title={activeImage ? tx(activeImage.eventName) : undefined}
+        category={activeImage?.eventType ? tx(activeImage.eventType) : undefined}
+        currentIndex={active ?? undefined}
+        totalCount={images.length}
+        onPrev={() => setActive((prev) => (prev !== null && prev > 0 ? prev - 1 : prev))}
+        onNext={() =>
+          setActive((prev) => (prev !== null && prev < images.length - 1 ? prev + 1 : prev))
+        }
+        closeLabel={isHindi ? "बंद करें" : "Close"}
+        prevLabel={isHindi ? "पिछला चित्र" : "Previous image"}
+        nextLabel={isHindi ? "अगला चित्र" : "Next image"}
+      />
     </div>
   );
 }

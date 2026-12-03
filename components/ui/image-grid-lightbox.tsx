@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
+import { LightboxModal } from "@/components/ui/lightbox-modal";
 
 type ImageGridLightboxProps = {
   images: readonly string[];
@@ -43,24 +44,6 @@ export function ImageGridLightbox({
   const uid = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(!initialLimit);
-
-  const close = useCallback(() => setOpenIndex(null), []);
-
-  useEffect(() => {
-    if (openIndex === null) return undefined;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight" && openIndex < images.length - 1) setOpenIndex(openIndex + 1);
-      if (e.key === "ArrowLeft" && openIndex > 0) setOpenIndex(openIndex - 1);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = prev;
-    };
-  }, [close, openIndex, images.length]);
 
   const displayImages = expanded || !initialLimit ? images : images.slice(0, initialLimit);
 
@@ -119,78 +102,22 @@ export function ImageGridLightbox({
         </div>
       )}
 
-      {openIndex !== null && images[openIndex] ? (
-        <div
-          id={`${uid}-dialog`}
-          role="dialog"
-          aria-modal="true"
-          aria-label={alts[openIndex] ?? `Image ${openIndex + 1}`}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
-          onClick={close}
-        >
-          <div className="absolute top-4 right-4 z-[102] flex items-center gap-3">
-            <span className="text-xs sm:text-sm font-medium text-white/70">
-              {openIndex + 1} / {images.length}
-            </span>
-            <button
-              type="button"
-              onClick={close}
-              aria-label={closeLabel}
-              className="rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-white hover:text-black"
-            >
-              {closeLabel} ✕
-            </button>
-          </div>
-
-          {images.length > 1 ? (
-            <>
-              <button
-                type="button"
-                aria-label={prevLabel}
-                disabled={openIndex <= 0}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (openIndex > 0) setOpenIndex(openIndex - 1);
-                }}
-                className="absolute left-2 top-1/2 z-[102] -translate-y-1/2 rounded-full bg-black/50 p-2.5 sm:p-3 text-white transition hover:bg-white/90 hover:text-black disabled:opacity-20 disabled:pointer-events-none sm:left-6"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label={nextLabel}
-                disabled={openIndex >= images.length - 1}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (openIndex < images.length - 1) setOpenIndex(openIndex + 1);
-                }}
-                className="absolute right-2 top-1/2 z-[102] -translate-y-1/2 rounded-full bg-black/50 p-2.5 sm:p-3 text-white transition hover:bg-white/90 hover:text-black disabled:opacity-20 disabled:pointer-events-none sm:right-6"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </>
-          ) : null}
-
-          <figure
-            className="relative z-[101] mx-auto flex max-h-[90vh] max-w-[96vw] flex-col items-center justify-center p-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={images[openIndex]!}
-              alt={alts[openIndex] ?? `Image ${openIndex + 1}`}
-              className="max-h-[82vh] max-w-[92vw] w-auto h-auto rounded-lg object-contain shadow-2xl"
-            />
-            <figcaption className="mt-3 max-w-2xl text-center text-xs text-white/90 sm:text-sm font-medium">
-              {alts[openIndex]}
-            </figcaption>
-          </figure>
-        </div>
-      ) : null}
+      <LightboxModal
+        isOpen={openIndex !== null && Boolean(images[openIndex])}
+        onClose={() => setOpenIndex(null)}
+        imageSrc={openIndex !== null ? images[openIndex] ?? "" : ""}
+        title={openIndex !== null ? (alts[openIndex] ?? `Image ${openIndex + 1}`) : undefined}
+        currentIndex={openIndex ?? undefined}
+        totalCount={images.length}
+        onPrev={() => setOpenIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : prev))}
+        onNext={() =>
+          setOpenIndex((prev) => (prev !== null && prev < images.length - 1 ? prev + 1 : prev))
+        }
+        closeLabel={closeLabel}
+        prevLabel={prevLabel}
+        nextLabel={nextLabel}
+        dialogId={`${uid}-dialog`}
+      />
     </>
   );
 }
