@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { AppLocale } from "@/i18n/routing";
 import type { PaginationMeta } from "@/lib/api/types";
 
 export interface PaginationProps {
@@ -8,9 +9,48 @@ export interface PaginationProps {
   onPageChange: (page: number) => void;
   className?: string;
   showJumpInput?: boolean;
+  showRecordRange?: boolean;
   page?: number;
   totalPages?: number;
+  locale?: AppLocale;
 }
+
+const PAGINATION_LABELS = {
+  en: {
+    totalLabel: "Total:",
+    recordsLabel: "records",
+    showing: "Showing",
+    of: "of",
+    page: "Page",
+    goTo: "Go to:",
+    jumpAriaLabel: "Direct page shift input",
+    jumpRangeTitle: (totalPagesCount: number) => `Page 1 to ${totalPagesCount}`,
+    shiftTitle: "Shift to page",
+    shiftButton: "Shift",
+    firstPageTitle: "First Page",
+    previous: "Previous",
+    next: "Next",
+    lastPageTitle: "Last Page",
+  },
+  hi: {
+    totalLabel: "कुल:",
+    recordsLabel: "रिकॉर्ड",
+    showingPrefix: "कुल",
+    showingMiddle: "में से",
+    showingSuffix: "रिकॉर्ड दिख रहे हैं",
+    page: "पेज",
+    of: "/",
+    goTo: "पेज पर जाएं:",
+    jumpAriaLabel: "सीधे पेज नंबर डालें",
+    jumpRangeTitle: (totalPagesCount: number) => `पेज 1 से ${totalPagesCount}`,
+    shiftTitle: "चुने हुए पेज पर जाएं",
+    shiftButton: "जाएं",
+    firstPageTitle: "पहला पेज",
+    previous: "पिछला",
+    next: "अगला",
+    lastPageTitle: "आखिरी पेज",
+  },
+} as const;
 
 export function Pagination({
   meta,
@@ -19,7 +59,11 @@ export function Pagination({
   totalPages,
   className = "",
   showJumpInput = true,
+  showRecordRange = true,
+  locale = "en",
 }: PaginationProps) {
+  const isHindi = locale === "hi";
+  const labels = PAGINATION_LABELS[locale] ?? PAGINATION_LABELS.en;
   // Directly use backend meta properties
   const currentPage = meta?.page ?? page ?? 1;
   const totalPagesCount = meta?.totalPages ?? totalPages ?? 1;
@@ -55,24 +99,42 @@ export function Pagination({
         {meta && typeof meta.total === "number" && (
           <span className="inline-flex items-center gap-1.5 rounded-md bg-[#f1f5f9] px-2.5 py-0.5 text-xs font-bold text-[#0f172a] border border-[#e2e8f0]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#1f6fa8]" />
-            Total: {meta.total} records
+            {labels.totalLabel} {meta.total} {labels.recordsLabel}
           </span>
         )}
 
-        {meta && typeof meta.from === "number" && typeof meta.to === "number" && (
+        {showRecordRange && meta && typeof meta.from === "number" && typeof meta.to === "number" && (
           <>
             <span>
-              Showing{" "}
-              <span className="font-semibold text-[#0a2540]">{meta.from}–{meta.to}</span> of{" "}
-              <span className="font-semibold text-[#0a2540]">{meta.total}</span> records
+              {isHindi ? (
+                <>
+                  {PAGINATION_LABELS.hi.showingPrefix}{" "}
+                  <span className="font-semibold text-[#0a2540]">{meta.total}</span>{" "}
+                  {PAGINATION_LABELS.hi.showingMiddle}{" "}
+                  <span className="font-semibold text-[#0a2540]">
+                    {meta.from}–{meta.to}
+                  </span>{" "}
+                  {PAGINATION_LABELS.hi.showingSuffix}
+                </>
+              ) : (
+                <>
+                  {PAGINATION_LABELS.en.showing}{" "}
+                  <span className="font-semibold text-[#0a2540]">
+                    {meta.from}–{meta.to}
+                  </span>{" "}
+                  {PAGINATION_LABELS.en.of}{" "}
+                  <span className="font-semibold text-[#0a2540]">{meta.total}</span>{" "}
+                  {PAGINATION_LABELS.en.recordsLabel}
+                </>
+              )}
             </span>
             <span className="hidden sm:inline text-slate-300">•</span>
           </>
         )}
 
         <p>
-          Page <span className="font-semibold text-[#0a2540]">{currentPage}</span> of{" "}
-          <span className="font-semibold text-[#0a2540]">{totalPagesCount}</span>
+          {labels.page} <span className="font-semibold text-[#0a2540]">{currentPage}</span>{" "}
+          {labels.of} <span className="font-semibold text-[#0a2540]">{totalPagesCount}</span>
         </p>
       </div>
 
@@ -86,7 +148,7 @@ export function Pagination({
             }}
             className="flex items-center gap-1.5"
           >
-            <span className="text-xs font-medium text-[#64748b]">Go to:</span>
+            <span className="text-xs font-medium text-[#64748b]">{labels.goTo}</span>
             <input
               type="number"
               min={1}
@@ -95,15 +157,15 @@ export function Pagination({
               onChange={(e) => setJumpPage(e.target.value)}
               onBlur={handleJump}
               className="h-8 w-14 rounded-lg border border-[#cbd5e1] bg-white px-1.5 text-center text-xs font-semibold text-[#0a2540] shadow-2xs outline-none transition focus:border-[#1f6fa8] focus:ring-1 focus:ring-[#1f6fa8]"
-              aria-label="Direct page shift input"
-              title={`Page 1 to ${totalPagesCount}`}
+              aria-label={labels.jumpAriaLabel}
+              title={labels.jumpRangeTitle(totalPagesCount)}
             />
             <button
               type="submit"
               className="h-8 rounded-lg bg-[#1f6fa8] px-2.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#185887] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-              title="Shift to page"
+              title={labels.shiftTitle}
             >
-              Shift
+              {labels.shiftButton}
             </button>
           </form>
         )}
@@ -113,7 +175,7 @@ export function Pagination({
             type="button"
             disabled={!hasPrev}
             onClick={() => onPageChange(1)}
-            title="First Page"
+            title={labels.firstPageTitle}
             className="inline-flex h-8 items-center justify-center rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs font-semibold text-[#0a2540] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 disabled:opacity-50"
           >
             «
@@ -124,7 +186,7 @@ export function Pagination({
             onClick={() => onPageChange(currentPage - 1)}
             className="inline-flex h-8 items-center rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#0a2540] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 disabled:opacity-50"
           >
-            Previous
+            {labels.previous}
           </button>
           <button
             type="button"
@@ -132,13 +194,13 @@ export function Pagination({
             onClick={() => onPageChange(currentPage + 1)}
             className="inline-flex h-8 items-center rounded-lg border border-[#cbd5e1] bg-white px-3 text-xs font-semibold text-[#0a2540] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 disabled:opacity-50"
           >
-            Next
+            {labels.next}
           </button>
           <button
             type="button"
             disabled={!hasNext}
             onClick={() => onPageChange(totalPagesCount)}
-            title="Last Page"
+            title={labels.lastPageTitle}
             className="inline-flex h-8 items-center justify-center rounded-lg border border-[#cbd5e1] bg-white px-2 text-xs font-semibold text-[#0a2540] transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 disabled:opacity-50"
           >
             »

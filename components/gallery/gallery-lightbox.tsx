@@ -183,6 +183,16 @@ export function GalleryLightbox({
       const paged = allItems.slice((page - 1) * limit, page * limit);
 
       setImages(paged);
+      setMeta({
+        page,
+        limit,
+        total: totalCount,
+        totalPages: computedTotalPages,
+        from: totalCount === 0 ? 0 : (page - 1) * limit + 1,
+        to: Math.min(page * limit, totalCount),
+        hasPrevPage: page > 1,
+        hasNextPage: page < computedTotalPages,
+      });
       setTotalPages(computedTotalPages);
       setTotalImages(totalCount);
     } catch {
@@ -229,7 +239,7 @@ export function GalleryLightbox({
             <p className="mt-1 text-xs text-[var(--muted)]">
               {totalImages > 0
                 ? locale === "hi"
-                  ? `कुल ${totalImages} चित्रों में से दृश्य`
+                  ? `कुल ${totalImages} में से ${images.length} झलकियां दिख रही हैं`
                   : `Showing ${images.length} of ${totalImages} moments`
                 : locale === "hi"
                 ? "हमारे कार्यों की झलकियां देखें।"
@@ -240,7 +250,7 @@ export function GalleryLightbox({
           {/* Category Filter */}
           <div className="w-full sm:w-64">
             <label htmlFor="gallery-category-select" className="sr-only">
-              Choose gallery category
+              {isHindi ? "गैलरी श्रेणी चुनें" : "Choose gallery category"}
             </label>
             <select
               id="gallery-category-select"
@@ -308,6 +318,8 @@ export function GalleryLightbox({
             meta={meta}
             page={page}
             totalPages={totalPages}
+            locale={locale}
+            showRecordRange={false}
             className="border-t-0 rounded-2xl"
             onPageChange={(nextPage) => {
               setPage(nextPage);
@@ -338,7 +350,7 @@ export function GalleryLightbox({
               type="button"
               onClick={() => setActive(null)}
               className="absolute top-3 right-3 z-10 rounded-full bg-black/60 p-2 text-white hover:bg-black transition"
-              aria-label="Close lightbox"
+              aria-label={isHindi ? "बंद करें" : "Close lightbox"}
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
