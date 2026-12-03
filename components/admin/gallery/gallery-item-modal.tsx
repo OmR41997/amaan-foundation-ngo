@@ -175,7 +175,7 @@ function GalleryItemModalForm({
               >
                 <option value="General">GENERAL</option>
                 <option value="Distribution">DISTRIBUTION</option>
-                <option value="Education">EDUCATION</option>
+                <option value="Educational">EDUCATIONAL</option>
                 <option value="Healthcare">HEALTHCARE</option>
                 <option value="Awareness">AWARENESS</option>
                 <option value="Event">EVENT / PROGRAM</option>

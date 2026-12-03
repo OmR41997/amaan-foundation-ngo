@@ -58,7 +58,7 @@ function getAutoScreenLimit(): number {
 // Default categories (nostalgia is explicitly excluded as it is dedicated to Amaan's Story)
 const DEFAULT_CATEGORIES: GalleryCategoryOption[] = [
   { id: "all", title: "All categories" },
-  { id: "Education", title: "Education Support" },
+  { id: "Educational", title: "Educational" },
   { id: "Healthcare", title: "Healthcare" },
   { id: "Distribution", title: "Ration & Relief" },
   { id: "Awareness", title: "Awareness & Press" },

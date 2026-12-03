@@ -21,6 +21,7 @@ export const STATIC_HINDI_DICTIONARY: Record<string, string> = {
   volunteer: "स्वयंसेवक",
   "all categories": "सभी श्रेणियां",
   "education support": "शिक्षा सहायता",
+  educational: "शैक्षिक",
   education: "शिक्षा",
   healthcare: "स्वास्थ्य सेवा",
   "ration & relief": "राशन एवं राहत",
