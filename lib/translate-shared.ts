@@ -14,7 +14,6 @@ export const STATIC_HINDI_DICTIONARY: Record<string, string> = {
   patron: "संरक्षक",
   "core member": "मुख्य सदस्य",
   "medical support": "चिकित्सा सहयोग",
-  "medical team": "मेडिकल टीम",
   "legal advisor": "कानूनी सलाहकार",
   "media incharge": "मीडिया प्रभारी",
   "executive member": "कार्यकारिणी सदस्य",

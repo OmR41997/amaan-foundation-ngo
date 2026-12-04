@@ -23,7 +23,6 @@ export const COMMON_NGO_ROLES = [
   "Patron",
   "Core Member",
   "Medical Support",
-  "Medical Team",
   "Legal Advisor",
   "Media Incharge",
   "Executive Member",
