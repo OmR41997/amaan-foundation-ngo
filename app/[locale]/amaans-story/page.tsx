@@ -266,18 +266,6 @@ export default async function AmaansStoryPage({
             </div>
           </section>
         </Reveal>
-
-        {/* Office Contact Info */}
-        <Reveal delay={0.09}>
-          <address className="not-italic rounded-3xl border border-[var(--line)] bg-[#f6fafd] p-6 text-[var(--foreground)] shadow-xs dark:bg-[var(--card)] md:p-8">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-              {c.officeHeading}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              {c.officeAddress}
-            </p>
-          </address>
-        </Reveal>
       </div>
     </article>
   );
