@@ -253,6 +253,7 @@ export function GalleryTable() {
             <option value="Healthcare">HEALTHCARE</option>
             <option value="Awareness">AWARENESS</option>
             <option value="Event">EVENT / PROGRAM</option>
+            <option value="nostalgia">NOSTALGIA</option>
           </select>
 
           <select
