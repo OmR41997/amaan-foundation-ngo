@@ -67,12 +67,7 @@
       "achievementsSectionTitle": "Achievements",
       "futureVisionTitle": "Future vision",
       "whoWasAmaanTitle": "Who was Amaan?",
-      "inspirationTitle": "From inspiration to service",
-      "projectGullakTitle": "Project Gullak – a unique initiative",
-      "workingModelTitle": "Current working model",
-      "participationTitle": "Public participation & goal",
-      "goalLabel": "Goal",
-      "closingMessageLabel": "Message"
+      "inspirationTitle": "From inspiration to service"
     },
     "formation": {
       "title": "Formation",
@@ -125,26 +120,6 @@
         "Amaan’s struggle and memories continue to live on.",
         "Transforming this pain into strength, Amaan Ansari Welfare Foundation was established, and today it stands as a ray of hope for the needy."
       ]
-    },
-    "projectGullak": {
-      "title": "Project Gullak – a unique initiative",
-      "intro": "“Project Gullak” is a unique and inspiring initiative by the foundation.",
-      "origin": [
-        "It began from an emotional habit where Amaan’s father used to save small daily amounts in a clay money bank (Gullak) as charity—to help someone in need in the future.",
-        "After Amaan’s passing, on 9 September 2021, that same Gullak was donated in the name of the foundation to a needy child named Ali for his education. This marked the beginning of the project.",
-        "Over the last four years, hundreds of Gullaks have been distributed under this initiative."
-      ],
-      "workingModelTitle": "Current working model",
-      "workingModelItems": [
-        "The foundation provides special multi-use Gullaks to individuals.",
-        "Each Gullak includes a serial number, contact details, and project information.",
-        "People voluntarily save money and can use it to help someone nearby, while informing the organisation."
-      ],
-      "participation": "This initiative has been promoted on major platforms in Bilaspur, receiving strong community participation.",
-      "goalLabel": "Goal",
-      "goal": "“To help at least one needy person every day through Project Gullak.”",
-      "messageLabel": "Message",
-      "message": "“Small savings can fulfill someone’s big dreams.”"
     },
     "ngoDetails": [
       {

@@ -22,16 +22,6 @@ export const amaansStoryContent: Record<
     whoParagraphs: string[];
     inspirationTitle: string;
     inspirationParagraphs: string[];
-    projectGullakTitle: string;
-    gullakIntro: string[];
-    gullakWorkingTitle: string;
-    gullakWorkingItems: string[];
-    participationTitle: string;
-    participationParagraph: string;
-    orgGoalLabel: string;
-    orgGoalQuote: string;
-    messageLabel: string;
-    messageQuote: string;
     galleryAmaanHeading: string;
     galleryNewsHeading: string;
     newsBannerTitle: string;
@@ -87,26 +77,6 @@ export const amaansStoryContent: Record<
       "Amaan’s struggle and remembrance stay alive.",
       "That ache became strength—the foundation was founded, and today it remains a slender ray of hope for people in need.",
     ],
-    projectGullakTitle: "Project Gullak — a heartfelt initiative",
-    gullakIntro: [
-      "Project Gullak is a singular, inspiring undertaking of the foundation.",
-      "It traces to a quiet habit while Amaan was alive: Alim Ansari tucked small sums daily into an earthen Gullak as sadaqah, saving for whoever might need support later.",
-      "After Amaan passed, on 9 September 2021 that same Gullak was entrusted in the foundation’s name to a child named Ali to support his schooling—marking where the initiative began.",
-      "Over roughly four years, hundreds of similar Gullaks have been gifted through this pathway.",
-    ],
-    gullakWorkingTitle: "How it works now",
-    gullakWorkingItems: [
-      "We provide purpose-built reusable Gullaks to interested recipients.",
-      "Each carries its serial number, office contact lines, and the project rationale.",
-      "People save willingly; when urgency meets a neighbour they may assist with those savings while keeping our office informed—independently.",
-    ],
-    participationTitle: "Community presence & pledge",
-    participationParagraph:
-      "The initiative has featured on Bilaspur’s larger community stages—with strong heartfelt participation.",
-    orgGoalLabel: "Our organisational goal",
-    orgGoalQuote: "To help at least one person in genuine need—every single day—through Project Gullak.",
-    messageLabel: "Message",
-    messageQuote: "“Small savings can fulfill someone’s big dreams.”",
     galleryAmaanHeading: "In memory of Amaan",
     galleryNewsHeading: "Press coverage",
     newsBannerTitle: "“Innocent Amaan Ansari dies amid DJ noise” — newspaper reports",
@@ -163,26 +133,6 @@ export const amaansStoryContent: Record<
       "अमान का संघर्ष और उनकी याद आज भी जीवित है।",
       "इसी पीड़ा को शक्ति बनाकर अमान अंसारी वेलफेयर फाउंडेशन की स्थापना की गई, जो आज जरूरतमंदों के लिए उम्मीद की किरण बन चुकी है।",
     ],
-    projectGullakTitle: "प्रोजेक्ट गुल्लक – एक अनोखी और प्रेरणादायक पहल",
-    gullakIntro: [
-      "अमान अंसारी वेलफेयर फाउंडेशन द्वारा शुरू की गई ‘प्रोजेक्ट गुल्लक’ एक अनोखी और सराहनीय पहल है।",
-      "इसकी शुरुआत उस भावनात्मक सोच से हुई, जब अमान के पिता अलीम अंसारी उनके जीवनकाल में एक मिट्टी के गुल्लक में रोजाना छोटी-छोटी राशि सदका के रूप में जमा करते थे, ताकि भविष्य में किसी जरूरतमंद की मदद की जा सके।",
-      "लेकिन अमान के निधन के बाद, 9 सितंबर 2021 को उसी गुल्लक को ‘अमान अंसारी फाउंडेशन’ के नाम से एक जरूरतमंद बच्चे अली को उसकी शिक्षा के लिए दान किया गया। यहीं से इस पहल की शुरुआत हुई।",
-      "पिछले चार वर्षों में इस प्रोजेक्ट के माध्यम से सैकड़ों गुल्लक वितरित किए जा चुके हैं।",
-    ],
-    gullakWorkingTitle: "वर्तमान स्वरूप एवं कार्यप्रणाली",
-    gullakWorkingItems: [
-      "संस्था इच्छुक व्यक्तियों को मल्टी-यूज़ विशेष गुल्लक प्रदान करती है।",
-      "प्रत्येक गुल्लक पर सीरियल नंबर, पदाधिकारी का संपर्क नंबर एवं प्रोजेक्ट की पूरी जानकारी अंकित रहती है।",
-      "व्यक्ति अपनी स्वेच्छा से उसमें राशि जमा करता है और आवश्यकता पड़ने पर उसी राशि से अपने आसपास के जरूरतमंदों की मदद, संस्था को सूचित कर स्वयं कर सकता है!",
-    ],
-    participationTitle: "जनसहभागिता और लक्ष्य",
-    participationParagraph:
-      "इस प्रोजेक्ट को बिलासपुर शहर के विभिन्न बड़े मंचों पर भी प्रमोट किया जा चुका है, जहाँ लोगों ने बढ़-चढ़कर हिस्सा लिया है।",
-    orgGoalLabel: "संस्था का लक्ष्य है",
-    orgGoalQuote: "“प्रोजेक्ट गुल्लक के माध्यम से प्रतिदिन कम से कम एक जरूरतमंद व्यक्ति की मदद करना।”",
-    messageLabel: "संदेश",
-    messageQuote: "“छोटी-छोटी बचत, किसी के बड़े सपनों को पूरा कर सकती है।”",
     galleryAmaanHeading: "अमान — स्मृति चित्र",
     galleryNewsHeading: "अखबार की कतरनें",
     newsBannerTitle: "डीजे की शोर से मासूम अमान अंसारी की मौत — अखबार में प्रकाशित",

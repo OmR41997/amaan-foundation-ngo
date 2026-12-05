@@ -28,7 +28,6 @@ export const content: Record<AppLocale, {
     heroSubtitle: string;
     intro: string;
     highlights: { title: string; value: string; description: string }[];
-    projectGullak?: { title: string; description: string; points: string[] };
     callout?: string;
   };
   about: {
@@ -92,16 +91,6 @@ export const content: Record<AppLocale, {
           description: "Skill and livelihood programs for financial confidence.",
         },
       ],
-      // projectGullak: {
-      //   title: "Project Gullak",
-      //   description:
-      //     "A small monthly contribution model where citizens contribute with consistency to build emergency funds for urgent community needs.",
-      //   points: [
-      //     "Micro-donations pooled for medical emergencies",
-      //     "Transparent monthly updates to donors",
-      //     "Community-owned support for rapid response",
-      //   ],
-      // },
       // callout: "When a community saves together, no child is left behind.",
     },
     about: {
@@ -175,13 +164,12 @@ export const content: Record<AppLocale, {
       ][index],
       image: `/images/assets/team-${index + 1}.svg`,
     })),
-    gallery: Array.from({ length: 24 }).map((_, index) => ({
-      src: `/images/gallery/gallery${index + 1}.jpeg`,
+    gallery: Array.from({ length: 23 }).map((_, index) => ({
+      src: `/images/gallery/gallery${index >= 3 ? index + 2 : index + 1}.jpeg`,
       title: [
         "Health Camp Outreach",
         "Community Education Session",
         "Certificate Recognition",
-        "Project Gullak Meeting",
         "Women's Skill Workshop",
         "Tree Plantation Drive",
         "Child Learning Circle",
@@ -203,7 +191,7 @@ export const content: Record<AppLocale, {
         "Community Outreach Program",
         "Foundation Impact Documentation",
       ][index],
-      category: ["Event", "Activity", "Certificate", "Project", "Training", "Environment", "Children", "Care", "Support", "Community", "Relief", "Healthcare", "Education", "Community", "Training", "Support", "Children", "Training", "Volunteer", "Care", "Healthcare", "Education", "Community", "Impact"][index],
+      category: ["Event", "Activity", "Certificate", "Training", "Environment", "Children", "Care", "Support", "Community", "Relief", "Healthcare", "Education", "Community", "Training", "Support", "Children", "Training", "Volunteer", "Care", "Healthcare", "Education", "Community", "Impact"][index],
     })),
     contact: {
       title: "Contact Us",
@@ -248,15 +236,6 @@ export const content: Record<AppLocale, {
         { title: "समर्थित विद्यार्थी", value: "850+", description: "स्कॉलरशिप, किताबें और मार्गदर्शन।" },
         { title: "प्रशिक्षित महिलाएं", value: "300+", description: "कौशल और आजीविका कार्यक्रम।" },
       ],
-      // projectGullak: {
-      //   title: "प्रोजेक्ट गुल्लक",
-      //   description: "मासिक छोटे योगदानों के माध्यम से आपातकालीन सामुदायिक सहायता को मजबूत करने की पहल।",
-      //   points: [
-      //     "मेडिकल इमरजेंसी के लिए सामूहिक फंड",
-      //     "दानदाताओं के लिए पारदर्शी मासिक अपडेट",
-      //     "समुदाय आधारित तेज सहायता तंत्र",
-      //   ],
-      // },
       // callout: "जब समुदाय साथ बचत करता है, तब कोई बच्चा पीछे नहीं छूटता।",
     },
     about: {
@@ -312,13 +291,12 @@ export const content: Record<AppLocale, {
       ][index],
       image: `/images/assets/team-${index + 1}.svg`,
     })),
-    gallery: Array.from({ length: 24 }).map((_, index) => ({
-      src: `/images/gallery/gallery${index + 1}.jpeg`,
+    gallery: Array.from({ length: 23 }).map((_, index) => ({
+      src: `/images/gallery/gallery${index >= 3 ? index + 2 : index + 1}.jpeg`,
       title: [
         "स्वास्थ्य शिविर",
         "सामुदायिक शिक्षा सत्र",
         "प्रमाणपत्र वितरण",
-        "गुल्लक परियोजना मीटिंग",
         "महिला कौशल कार्यशाला",
         "वृक्षारोपण अभियान",
         "बाल शिक्षा कक्षा",
@@ -340,7 +318,7 @@ export const content: Record<AppLocale, {
         "सामुदायिक आउटरीच कार्यक्रम",
         "संस्थान प्रभाव दस्तावेजीकरण",
       ][index],
-      category: ["स्वास्थ्य", "गतिविधि", "प्रमाणपत्र", "परियोजना", "प्रशिक्षण", "पर्यावरण", "बचपन", "देखभाल", "समर्थन", "सामुदायिक", "राहत", "स्वास्थ्य", "शिक्षा", "सामुदायिक", "प्रशिक्षण", "समर्थन", "बचपन", "प्रशिक्षण", "स्वयंसेवक", "देखभाल", "स्वास्थ्य", "शिक्षा", "सामुदायिक", "प्रभाव"][index],
+      category: ["स्वास्थ्य", "गतिविधि", "प्रमाणपत्र", "प्रशिक्षण", "पर्यावरण", "बचपन", "देखभाल", "समर्थन", "सामुदायिक", "राहत", "स्वास्थ्य", "शिक्षा", "सामुदायिक", "प्रशिक्षण", "समर्थन", "बचपन", "प्रशिक्षण", "स्वयंसेवक", "देखभाल", "स्वास्थ्य", "शिक्षा", "सामुदायिक", "प्रभाव"][index],
     })),
     contact: {
       title: "संपर्क करें",
