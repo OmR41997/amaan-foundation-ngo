@@ -146,10 +146,10 @@ export default async function AmaansStoryPage({
                   <Icon name="healthcare-education" className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>{locale === "hi" ? "स्वास्थ्य एवं शिक्षा" : "Healthcare & Education"}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 text-xs font-medium text-[var(--foreground)] shadow-2xs backdrop-blur-xs dark:bg-white/5">
+                {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 text-xs font-medium text-[var(--foreground)] shadow-2xs backdrop-blur-xs dark:bg-white/5">
                   <Icon name="gullak" className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400" />
                   <span>{locale === "hi" ? "प्रोजेक्ट गुल्लक" : "Project Gullak"}</span>
-                </span>
+                </span> */}
               </div>
             </div>
 
